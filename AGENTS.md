@@ -8,3 +8,5 @@ This repository is derived from nixlab. The rules of the private repository `tio
 - Every post exists in English and German with the same slug, English first.
 - Pin Zensical to an exact version (workflow and README).
 - Code comments and commit messages in English: `type(scope): description`.
+- The blog loads nothing from third parties (same rule as the docs site): no `<script>`, font or image from an external address in a post; the `privacy` plugin ships the theme's own assets.
+- Keep the Markdown extensions, theme features and colors aligned with the docs site (tioan/nixlab-docs).

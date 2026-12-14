@@ -19,6 +19,8 @@ nav = [
 language = "de"
 features = [
   "content.code.copy",
+  "content.tabs.link",
+  "content.tooltips",
   "navigation.footer",
   "navigation.instant",
   "navigation.top",
@@ -56,16 +58,27 @@ lang = "de"
 [project.markdown_extensions]
 admonition = {}
 attr_list = {}
+def_list = {}
 footnotes = {}
 md_in_html = {}
 tables = {}
 toc.permalink = true
 pymdownx.details = {}
-pymdownx.highlight.auto_title = true
+pymdownx.keys = {}
 pymdownx.inlinehilite = {}
+# Code blocks: language as title, line numbers in their own column (not
+# copied along), each line its own anchor and span - as in the docs site.
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.highlight.auto_title = true
+pymdownx.highlight.linenums = true
+pymdownx.highlight.linenums_style = "pymdownx-table"
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.line_spans = "__span"
+pymdownx.tabbed.alternate_style = true
 pymdownx.superfences.custom_fences = [
   { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
 ]
+pymdownx.tasklist.custom_checkbox = true
 
 [project.plugins.blog]
 # The blog is the home page: index.md lists the posts in posts/.
@@ -81,3 +94,24 @@ date_from_meta = { as_creation = "date", as_update = "date", datetime_format = "
 [project.plugins.tags]
 # Only these tags are valid; a typo in a post fails the build.
 tags_allowed = ["SONOS", "Spotify", "AirPlay", "OpenWrt", "Avahi", "HAProxy", "mDNS"]
+
+# The blog loads nothing from third parties (same rule as the docs site, see
+# its conventions page): the privacy plugin downloads fonts and scripts at
+# build time and ships them with the site. The exclusions are assets of theme
+# features the blog does not use (executable code, video players).
+[project.plugins.privacy]
+assets_exclude = ["cdn.plyr.io/*", "player.vimeo.com/*", "imasdk.googleapis.com/*", "unpkg.com/pyodide*", "unpkg.com/ace-builds*", "cdn.jsdelivr.net/*"]
+
+# Click an image to see it full size; its files come through the privacy
+# plugin instead of unpkg.com.
+[project.plugins.glightbox]
+enabled = true
+
+# Preview cards and Open Graph tags for shared links (needs site_url).
+[project.plugins.social]
+
+# Smaller PNG and JPEG files; PNG needs pngquant on the PATH.
+[project.plugins.optimize]
+
+# Old paths that moved to new ones: redirect_maps = { "old/path.md" = "new/path.md" }.
+[project.plugins.redirects]
