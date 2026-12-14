@@ -1,0 +1,70 @@
+# Zensical-Konfiguration des deutschen Blogs. Zensical kennt nur eine Sprache
+# je Projekt: Englisch liegt im Wurzelverzeichnis, Deutsch unter de/, beide
+# sind über die Sprachauswahl (extra.alternate) verbunden.
+[project]
+site_name = "nixlab-Blog"
+site_description = "Artikel aus einem NixOS/OpenTofu-Homelab"
+site_url = "https://tioan.github.io/nixlab-blog/de/"
+repo_url = "https://github.com/tioan/nixlab-blog"
+repo_name = "nixlab-blog"
+edit_uri = "blob/main/de/"
+docs_dir = "de"
+site_dir = "_site/de"
+nav = [
+  "index.md",
+  { "Blog" = ["blog/index.md"] },
+]
+
+[project.theme]
+language = "de"
+features = [
+  "content.code.copy",
+  "navigation.footer",
+  "navigation.instant",
+  "navigation.top",
+  "search.highlight",
+  "toc.follow",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Zum hellen Modus wechseln"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Zum dunklen Modus wechseln"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Zum Systemmodus wechseln"
+
+[[project.extra.alternate]]
+name = "English"
+link = "/nixlab-blog/"
+lang = "en"
+
+[[project.extra.alternate]]
+name = "Deutsch"
+link = "/nixlab-blog/de/"
+lang = "de"
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+footnotes = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+pymdownx.details = {}
+pymdownx.highlight.auto_title = true
+pymdownx.inlinehilite = {}
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+
+[project.plugins.blog]

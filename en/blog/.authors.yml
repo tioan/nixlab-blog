@@ -1,0 +1,5 @@
+authors:
+  nixlab:
+    name: nixlab
+    description: Notes from a NixOS/OpenTofu homelab
+    avatar: assets/avatar.svg
