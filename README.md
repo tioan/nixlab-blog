@@ -6,6 +6,7 @@ Articles from a NixOS/OpenTofu homelab, built with [Zensical](https://zensical.o
 
 - `en/`, `de/`: pages and posts per language (`blog/posts/<date>-<slug>.md`, authors in `blog/.authors.yml`).
 - `zensical.en.toml`, `zensical.de.toml`: one Zensical project per language.
+- `scripts/build.sh`: leak check, build of both languages, short feed names.
 - `scripts/leak-check.sh`, `scripts/ip-check.py`: fail on any IP address, MAC address or disk name that is not an example value. The same check runs in CI.
 - `.github/workflows/pages.yml`: build and deploy (manual trigger until Pages is enabled).
 
@@ -20,7 +21,7 @@ Posts are drafted in the private nixlab repository, checked there against the re
 
 ## Feeds
 
-One feed set per language (RSS 2.0 and JSON Feed, posts only): `/feed_rss_created.xml` for English and `/de/feed_rss_created.xml` for German. The `*_updated` variants list changed posts.
+One feed set per language (RSS 2.0 and JSON Feed, posts only): `/feed.xml` for English and `/de/feed.xml` for German, JSON Feed as `feed.json`. `feed-updated.xml` and `feed-updated.json` list changed posts. Zensical names the files `feed_rss_created.xml` and so on and has no setting for it; `scripts/rename-feeds.py` renames them after the build.
 
 ## License
 
@@ -36,6 +37,7 @@ Artikel aus einem NixOS/OpenTofu-Homelab, gebaut mit [Zensical](https://zensical
 
 - `en/`, `de/`: Seiten und Posts je Sprache (`blog/posts/<Datum>-<Slug>.md`, Autoren in `blog/.authors.yml`).
 - `zensical.en.toml`, `zensical.de.toml`: ein Zensical-Projekt je Sprache.
+- `scripts/build.sh`: Leak-Check, Build beider Sprachen, kurze Feed-Namen.
 - `scripts/leak-check.sh`, `scripts/ip-check.py`: schlagen bei jeder IP-Adresse, MAC-Adresse oder Platten-ID fehl, die kein Beispielwert ist. Dieselbe Prüfung läuft in der CI.
 - `.github/workflows/pages.yml`: Bauen und Veröffentlichen (manueller Start, bis Pages aktiviert ist).
 
@@ -50,7 +52,7 @@ Posts entstehen im privaten nixlab-Repository, werden dort gegen die echten Wert
 
 ## Feeds
 
-Je Sprache ein eigener Feed (RSS 2.0 und JSON Feed, nur Posts): `/feed_rss_created.xml` für Englisch und `/de/feed_rss_created.xml` für Deutsch. Die `*_updated`-Varianten listen geänderte Posts.
+Je Sprache ein eigener Feed (RSS 2.0 und JSON Feed, nur Posts): `/feed.xml` für Englisch und `/de/feed.xml` für Deutsch, JSON Feed als `feed.json`. `feed-updated.xml` und `feed-updated.json` listen geänderte Posts. Zensical nennt die Dateien `feed_rss_created.xml` usw. und bietet dafür keine Einstellung; `scripts/rename-feeds.py` benennt sie nach dem Build um.
 
 ## Lizenz
 

@@ -32,10 +32,8 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install zensical==0.1.6
-      - run: sh scripts/leak-check.sh
-      # English owns the root, so it is built first; German goes to _site/de.
-      - run: zensical build --clean -f zensical.en.toml
-      - run: zensical build --clean -f zensical.de.toml
+      # Leak check, both languages, short feed names (scripts/build.sh).
+      - run: sh scripts/build.sh
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: _site
