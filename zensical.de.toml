@@ -80,4 +80,4 @@ date_from_meta = { as_creation = "date", as_update = "date", datetime_format = "
 
 [project.plugins.tags]
 # Only these tags are valid; a typo in a post fails the build.
-tags_allowed = ["Sonos", "Spotify", "AirPlay", "OpenWrt", "avahi", "haproxy", "mDNS"]
+tags_allowed = ["Sonos", "Spotify", "AirPlay", "OpenWrt", "Avahi", "haproxy", "mDNS"]
