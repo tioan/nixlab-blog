@@ -4,7 +4,7 @@ Articles from a NixOS/OpenTofu homelab, built with [Zensical](https://zensical.o
 
 ## Layout
 
-- `en/`, `de/`: pages and posts per language (`blog/posts/<date>-<slug>.md`, authors in `blog/.authors.yml`).
+- `en/`, `de/`: pages and posts per language (`posts/<date>-<slug>.md`, authors in `.authors.yml`; `index.md` is the blog itself).
 - `zensical.en.toml`, `zensical.de.toml`: one Zensical project per language.
 - `scripts/build.sh`: leak check, build of both languages, short feed names.
 - `scripts/leak-check.sh`, `scripts/ip-check.py`: fail on any IP address, MAC address or disk name that is not an example value. The same check runs in CI.
@@ -12,12 +12,16 @@ Articles from a NixOS/OpenTofu homelab, built with [Zensical](https://zensical.o
 
 ## Writing a post
 
-1. Add `en/blog/posts/<date>-<slug>.md` and the German counterpart `de/blog/posts/<date>-<slug>.md` with the same slug.
+1. Add `en/posts/<date>-<slug>.md` and the German counterpart `de/posts/<date>-<slug>.md` with the same slug.
 2. Use example values only: `.example` domains (RFC 2606), IPv4 from RFC 5737, IPv6 from RFC 3849, MACs from `00:00:5E:00:53:xx` (RFC 7042). No secrets.
 3. Run `sh scripts/leak-check.sh`.
 4. Preview: `uvx zensical==0.1.6 serve -f zensical.en.toml`.
 
 Posts are drafted in the private nixlab repository, checked there against the real values and published here only after approval.
+
+## Categories and tags
+
+Categories and tags come from fixed lists (`categories_allowed`, `tags_allowed` in both `zensical.*.toml`): a typo fails the build, a new one is added there first. Categories are translated, tags (product names) are the same in both languages.
 
 ## Feeds
 
@@ -35,7 +39,7 @@ Artikel aus einem NixOS/OpenTofu-Homelab, gebaut mit [Zensical](https://zensical
 
 ## Aufbau
 
-- `en/`, `de/`: Seiten und Posts je Sprache (`blog/posts/<Datum>-<Slug>.md`, Autoren in `blog/.authors.yml`).
+- `en/`, `de/`: Seiten und Posts je Sprache (`posts/<Datum>-<Slug>.md`, Autoren in `.authors.yml`; `index.md` ist der Blog selbst).
 - `zensical.en.toml`, `zensical.de.toml`: ein Zensical-Projekt je Sprache.
 - `scripts/build.sh`: Leak-Check, Build beider Sprachen, kurze Feed-Namen.
 - `scripts/leak-check.sh`, `scripts/ip-check.py`: schlagen bei jeder IP-Adresse, MAC-Adresse oder Platten-ID fehl, die kein Beispielwert ist. Dieselbe Prüfung läuft in der CI.
@@ -43,12 +47,16 @@ Artikel aus einem NixOS/OpenTofu-Homelab, gebaut mit [Zensical](https://zensical
 
 ## Einen Post schreiben
 
-1. `en/blog/posts/<Datum>-<Slug>.md` und das deutsche Gegenstück `de/blog/posts/<Datum>-<Slug>.md` mit gleichem Slug anlegen.
+1. `en/posts/<Datum>-<Slug>.md` und das deutsche Gegenstück `de/posts/<Datum>-<Slug>.md` mit gleichem Slug anlegen.
 2. Nur Beispielwerte: `.example`-Domains (RFC 2606), IPv4 aus RFC 5737, IPv6 aus RFC 3849, MACs aus `00:00:5E:00:53:xx` (RFC 7042). Keine Secrets.
 3. `sh scripts/leak-check.sh` ausführen.
 4. Vorschau: `uvx zensical==0.1.6 serve -f zensical.en.toml`.
 
 Posts entstehen im privaten nixlab-Repository, werden dort gegen die echten Werte geprüft und erst nach Freigabe hier veröffentlicht.
+
+## Kategorien und Tags
+
+Kategorien und Tags kommen aus festen Listen (`categories_allowed`, `tags_allowed` in beiden `zensical.*.toml`): Ein Tippfehler lässt den Build fehlschlagen, eine neue Kategorie oder ein neuer Tag wird zuerst dort ergänzt. Kategorien sind übersetzt, Tags (Produktnamen) sind in beiden Sprachen gleich.
 
 ## Feeds
 
