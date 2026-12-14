@@ -69,6 +69,8 @@ pymdownx.superfences.custom_fences = [
 ]
 
 [project.plugins.blog]
+# Only these categories are valid; a typo in a post fails the build.
+categories_allowed = ["Networking", "Home automation", "Problem"]
 
 [project.plugins.rss]
 feed_title = "nixlab blog"
