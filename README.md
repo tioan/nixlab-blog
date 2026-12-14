@@ -18,6 +18,10 @@ Articles from a NixOS/OpenTofu homelab, built with [Zensical](https://zensical.o
 
 Posts are drafted in the private nixlab repository, checked there against the real values and published here only after approval.
 
+## Feeds
+
+One feed set per language (RSS 2.0 and JSON Feed, posts only): `/feed_rss_created.xml` for English and `/de/feed_rss_created.xml` for German. The `*_updated` variants list changed posts.
+
 ## License
 
 MIT, see `LICENSE`.
@@ -43,6 +47,10 @@ Artikel aus einem NixOS/OpenTofu-Homelab, gebaut mit [Zensical](https://zensical
 4. Vorschau: `uvx zensical==0.1.6 serve -f zensical.en.toml`.
 
 Posts entstehen im privaten nixlab-Repository, werden dort gegen die echten Werte geprüft und erst nach Freigabe hier veröffentlicht.
+
+## Feeds
+
+Je Sprache ein eigener Feed (RSS 2.0 und JSON Feed, nur Posts): `/feed_rss_created.xml` für Englisch und `/de/feed_rss_created.xml` für Deutsch. Die `*_updated`-Varianten listen geänderte Posts.
 
 ## Lizenz
 
