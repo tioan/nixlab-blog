@@ -6,6 +6,11 @@
 set -eu
 cd "$(dirname "$0")/.."
 sh scripts/leak-check.sh
+# Each language ships its own copy of the reading aid (docs_dir is per
+# language); they must stay identical.
+for f in javascripts/reading-aid.js stylesheets/reading-aid.css; do
+  cmp -s "en/assets/$f" "de/assets/$f" || { echo "en/de copies of $f differ" >&2; exit 1; }
+done
 # English owns the root, so it is built first; German goes to _site/de.
 zensical build --clean -f zensical.en.toml
 zensical build --clean -f zensical.de.toml

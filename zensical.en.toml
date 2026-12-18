@@ -11,6 +11,8 @@ repo_name = "nixlab-blog"
 edit_uri = "blob/main/en/"
 docs_dir = "en"
 site_dir = "_site"
+extra_css = ["assets/stylesheets/reading-aid.css"]
+extra_javascript = ["assets/javascripts/reading-aid.js"]
 nav = [
   "index.md",
   "tags.md",
